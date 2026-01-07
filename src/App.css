@@ -124,6 +124,58 @@
   max-width: 400px;
 }
 
+/* About Section */
+.about {
+  padding: 80px 0;
+  background: var(--white);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: var(--space-3xl);
+  align-items: start;
+}
+
+.about-intro {
+  color: var(--text-body);
+  margin-bottom: var(--space-lg);
+}
+
+.about-list {
+  margin-left: var(--space-lg);
+  color: var(--text-muted);
+  margin-bottom: var(--space-lg);
+}
+
+.about-list li {
+  margin-bottom: var(--space-sm);
+}
+
+.about-cards {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.about-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+.about-card h3 {
+  font-size: 1rem;
+  color: var(--text-dark);
+  margin-bottom: var(--space-xs);
+}
+
+.about-card p {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
 /* Buttons */
 .btn {
   display: inline-block;
@@ -162,7 +214,7 @@
   background: var(--white);
 }
 
-.services h2, .how-it-works h2, .booking h2, .contact h2 {
+.about h2, .services h2, .how-it-works h2, .booking h2, .service-areas h2, .faq h2, .contact h2 {
   font-size: 2rem;
   font-weight: 700;
   color: var(--text-dark);
@@ -176,17 +228,21 @@
   margin-bottom: var(--space-lg);
 }
 
+.about h2 {
+  text-align: left;
+}
+
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: var(--space-sm);
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
 }
 
 .service-card {
   background: var(--white);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  padding: var(--space-sm) var(--space-xs);
+  padding: var(--space-lg) var(--space-md);
   text-align: center;
   transition: all 0.2s;
 }
@@ -202,15 +258,14 @@
 }
 
 .service-card h3 {
-  font-size: 0.875rem;
+  font-size: 1rem;
   color: var(--text-dark);
-  margin-bottom: 2px;
+  margin-bottom: var(--space-xs);
 }
 
 .service-card p {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: var(--text-muted);
-  display: none;
   margin-bottom: var(--space-md);
 }
 
@@ -362,6 +417,67 @@
   margin-top: var(--space-lg);
 }
 
+/* Service Areas */
+.service-areas {
+  padding: 80px 0;
+  background: var(--background);
+}
+
+.areas-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  justify-content: center;
+  margin-top: var(--space-lg);
+}
+
+.area-tag {
+  background: var(--white);
+  border: 1px solid var(--border);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  color: var(--text-body);
+}
+
+.areas-note {
+  text-align: center;
+  color: var(--text-muted);
+  margin-top: var(--space-lg);
+}
+
+/* FAQ Section */
+.faq {
+  padding: 80px 0;
+  background: var(--white);
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+.faq-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+.faq-item h3 {
+  font-size: 1rem;
+  color: var(--text-dark);
+  margin-bottom: var(--space-xs);
+}
+
+.faq-item p {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
 /* Contact Section */
 .contact {
   padding: 80px 0;
@@ -491,8 +607,12 @@
     order: -1;
   }
 
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
   .services-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .steps {
@@ -513,6 +633,10 @@
 
   .contact-grid {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .faq-grid {
+    grid-template-columns: 1fr;
   }
 
   .footer-content {
@@ -641,6 +765,61 @@
   color: var(--white);
 }
 
+/* WhatsApp Floating Button */
+.whatsapp-float {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  bottom: 30px;
+  right: 30px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+  z-index: 999;
+  transition: all 0.3s ease;
+  animation: pulse 2s infinite;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px rgba(37, 211, 102, 0.6);
+}
+
+.whatsapp-float svg {
+  width: 36px;
+  height: 36px;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+  }
+  50% {
+    box-shadow: 0 4px 20px rgba(37, 211, 102, 0.6);
+  }
+  100% {
+    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+  }
+}
+
+/* Responsive WhatsApp button */
+@media (max-width: 768px) {
+  .whatsapp-float {
+    width: 56px;
+    height: 56px;
+    bottom: 20px;
+    right: 20px;
+  }
+
+  .whatsapp-float svg {
+    width: 32px;
+    height: 32px;
+  }
+}
+
 /* Print Styles */
 @media print {
   body * {
@@ -664,7 +843,11 @@
     display: none !important;
   }
 
-  .navbar, .hero, .services, .how-it-works, .contact, .footer {
+  .navbar, .hero, .about, .services, .how-it-works, .service-areas, .faq, .contact, .footer {
+    display: none !important;
+  }
+
+  .whatsapp-float {
     display: none !important;
   }
 }
