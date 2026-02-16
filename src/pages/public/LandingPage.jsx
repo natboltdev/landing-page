@@ -31,6 +31,7 @@ function App() {
   const [bookingId, setBookingId] = useState('')
   const [loading, setLoading] = useState(false)
   const [showBill, setShowBill] = useState(false)
+  const [openFAQ, setOpenFAQ] = useState(null)
 
   const handleChange = (e) => {
     const { name, value } = e.target
@@ -228,6 +229,44 @@ Thank you for choosing NatBolt!`
             <div className="stat-item">
               <div className="stat-number">Free</div>
               <div className="stat-label">Pickup & Drop</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section className="about">
+        <div className="container">
+          <div className="about-grid">
+            <div>
+              <h2>About NatBolt - Your Trusted Two Wheeler Service Partner in Hyderabad</h2>
+              <p className="about-intro">
+                NatBolt is Hyderabad's most convenient doorstep two wheeler service provider. We specialize in bike service, scooter service, and electric two wheeler maintenance across all areas of Hyderabad and Secunderabad.
+              </p>
+              <p className="about-intro">
+                Our two wheeler service in Hyderabad combines professional expertise with the convenience of free pickup and drop. Whether you need routine maintenance, emergency repairs, or specialized electric vehicle servicing, our network of trusted garages ensures your bike or scooter receives the best care.
+              </p>
+              <p className="about-intro">
+                We understand the importance of keeping your two wheeler in top condition. That's why we offer transparent pricing starting from just ₹499, same-day service availability, and coverage across 50+ areas in Hyderabad including Madhapur, Gachibowli, Kukatpally, Banjara Hills, Dilsukhnagar, and more.
+              </p>
+            </div>
+            <div className="about-cards">
+              <div className="about-card">
+                <h3>✓ Free Pickup & Drop</h3>
+                <p>We collect your two wheeler from your doorstep and deliver it back after service</p>
+              </div>
+              <div className="about-card">
+                <h3>✓ Trusted Garages</h3>
+                <p>All servicing done at verified, professional two wheeler service centers</p>
+              </div>
+              <div className="about-card">
+                <h3>✓ Transparent Pricing</h3>
+                <p>No hidden charges. You approve all costs before work begins</p>
+              </div>
+              <div className="about-card">
+                <h3>✓ All Brands Covered</h3>
+                <p>Honda, Hero, TVS, Royal Enfield, Yamaha, Suzuki, and all EV brands</p>
+              </div>
             </div>
           </div>
         </div>
@@ -565,45 +604,101 @@ Thank you for choosing NatBolt!`
           <h2>Frequently Asked Questions About Two Wheeler Service in Hyderabad</h2>
           <p className="section-subtitle">Common questions about NatBolt bike and scooter service</p>
 
-          <div className="faq-grid">
-            <div className="faq-item">
-              <h3>What areas in Hyderabad do you cover for two wheeler service?</h3>
-              <p>We provide doorstep bike and scooter service across all areas of Hyderabad and Secunderabad including Madhapur, Gachibowli, Kondapur, Hitech City, Banjara Hills, Jubilee Hills, Kukatpally, Miyapur, Ameerpet, Begumpet, Dilsukhnagar, LB Nagar, Uppal, and 50+ more localities across Telangana.</p>
+          <div className="faq-list">
+            <div className={`faq-item ${openFAQ === 0 ? 'active' : ''}`} onClick={() => setOpenFAQ(openFAQ === 0 ? null : 0)}>
+              <div className="faq-question">
+                <h3>What areas in Hyderabad do you cover for two wheeler service?</h3>
+                <span className="faq-icon">{openFAQ === 0 ? '−' : '+'}</span>
+              </div>
+              {openFAQ === 0 && (
+                <div className="faq-answer">
+                  <p>We provide doorstep bike and scooter service across all areas of Hyderabad and Secunderabad including Madhapur, Gachibowli, Kondapur, Hitech City, Banjara Hills, Jubilee Hills, Kukatpally, Miyapur, Ameerpet, Begumpet, Dilsukhnagar, LB Nagar, Uppal, and 50+ more localities across Telangana.</p>
+                </div>
+              )}
             </div>
 
-            <div className="faq-item">
-              <h3>How much does bike service cost in Hyderabad?</h3>
-              <p>General two wheeler service starts from ₹499 which includes engine oil change, filter cleaning, chain lubrication, brake adjustment, and complete vehicle inspection. Final pricing depends on your bike model, service type, and any additional repairs needed.</p>
+            <div className={`faq-item ${openFAQ === 1 ? 'active' : ''}`} onClick={() => setOpenFAQ(openFAQ === 1 ? null : 1)}>
+              <div className="faq-question">
+                <h3>How much does bike service cost in Hyderabad?</h3>
+                <span className="faq-icon">{openFAQ === 1 ? '−' : '+'}</span>
+              </div>
+              {openFAQ === 1 && (
+                <div className="faq-answer">
+                  <p>General two wheeler service starts from ₹499 which includes engine oil change, filter cleaning, chain lubrication, brake adjustment, and complete vehicle inspection. Final pricing depends on your bike model, service type, and any additional repairs needed.</p>
+                </div>
+              )}
             </div>
 
-            <div className="faq-item">
-              <h3>Is pickup and drop service really free?</h3>
-              <p>Yes! We provide completely free pickup and drop service for all two wheeler servicing and repairs across Hyderabad and Secunderabad. Just book your service online and we'll handle the rest.</p>
+            <div className={`faq-item ${openFAQ === 2 ? 'active' : ''}`} onClick={() => setOpenFAQ(openFAQ === 2 ? null : 2)}>
+              <div className="faq-question">
+                <h3>Is pickup and drop service really free?</h3>
+                <span className="faq-icon">{openFAQ === 2 ? '−' : '+'}</span>
+              </div>
+              {openFAQ === 2 && (
+                <div className="faq-answer">
+                  <p>Yes! We provide completely free pickup and drop service for all two wheeler servicing and repairs across Hyderabad and Secunderabad. Just book your service online and we'll handle the rest.</p>
+                </div>
+              )}
             </div>
 
-            <div className="faq-item">
-              <h3>How long does a bike service take?</h3>
-              <p>Standard general service takes 2-3 hours. We pick up your two wheeler from your location in Hyderabad, complete the service at our trusted garage, and deliver it back the same day or next day based on your preferred time slot.</p>
+            <div className={`faq-item ${openFAQ === 3 ? 'active' : ''}`} onClick={() => setOpenFAQ(openFAQ === 3 ? null : 3)}>
+              <div className="faq-question">
+                <h3>How long does a bike service take?</h3>
+                <span className="faq-icon">{openFAQ === 3 ? '−' : '+'}</span>
+              </div>
+              {openFAQ === 3 && (
+                <div className="faq-answer">
+                  <p>Standard general service takes 2-3 hours. We pick up your two wheeler from your location in Hyderabad, complete the service at our trusted garage, and deliver it back the same day or next day based on your preferred time slot.</p>
+                </div>
+              )}
             </div>
 
-            <div className="faq-item">
-              <h3>Which bike and scooter brands do you service?</h3>
-              <p>We service all major two wheeler brands including Honda, Hero, Bajaj, TVS, Royal Enfield, Suzuki, Yamaha, KTM, Kawasaki, Aprilia, Vespa, and all electric scooter brands like Ather, Ola Electric, Simple, and more in Hyderabad.</p>
+            <div className={`faq-item ${openFAQ === 4 ? 'active' : ''}`} onClick={() => setOpenFAQ(openFAQ === 4 ? null : 4)}>
+              <div className="faq-question">
+                <h3>Which bike and scooter brands do you service?</h3>
+                <span className="faq-icon">{openFAQ === 4 ? '−' : '+'}</span>
+              </div>
+              {openFAQ === 4 && (
+                <div className="faq-answer">
+                  <p>We service all major two wheeler brands including Honda, Hero, Bajaj, TVS, Royal Enfield, Suzuki, Yamaha, KTM, Kawasaki, Aprilia, Vespa, and all electric scooter brands like Ather, Ola Electric, Simple, and more in Hyderabad.</p>
+                </div>
+              )}
             </div>
 
-            <div className="faq-item">
-              <h3>Do you service electric scooters and bikes in Hyderabad?</h3>
-              <p>Yes! We specialize in electric two wheeler service including battery diagnostics, motor servicing, charging system checks, controller diagnostics, and software updates for all EV brands across Hyderabad.</p>
+            <div className={`faq-item ${openFAQ === 5 ? 'active' : ''}`} onClick={() => setOpenFAQ(openFAQ === 5 ? null : 5)}>
+              <div className="faq-question">
+                <h3>Do you service electric scooters and bikes in Hyderabad?</h3>
+                <span className="faq-icon">{openFAQ === 5 ? '−' : '+'}</span>
+              </div>
+              {openFAQ === 5 && (
+                <div className="faq-answer">
+                  <p>Yes! We specialize in electric two wheeler service including battery diagnostics, motor servicing, charging system checks, controller diagnostics, and software updates for all EV brands across Hyderabad.</p>
+                </div>
+              )}
             </div>
 
-            <div className="faq-item">
-              <h3>How do I book a two wheeler service?</h3>
-              <p>You can book by calling us at 9738007523 or filling the booking form on our website. Select your service type, vehicle details, and choose a convenient pickup time. Our team will handle everything from pickup to delivery in Hyderabad.</p>
+            <div className={`faq-item ${openFAQ === 6 ? 'active' : ''}`} onClick={() => setOpenFAQ(openFAQ === 6 ? null : 6)}>
+              <div className="faq-question">
+                <h3>How do I book a two wheeler service?</h3>
+                <span className="faq-icon">{openFAQ === 6 ? '−' : '+'}</span>
+              </div>
+              {openFAQ === 6 && (
+                <div className="faq-answer">
+                  <p>You can book by calling us at 9738007523 or filling the booking form on our website. Select your service type, vehicle details, and choose a convenient pickup time. Our team will handle everything from pickup to delivery in Hyderabad.</p>
+                </div>
+              )}
             </div>
 
-            <div className="faq-item">
-              <h3>Do you use genuine spare parts?</h3>
-              <p>Yes, we use only genuine manufacturer-approved spare parts for all two wheeler repairs and replacements. We provide warranty on parts and service to ensure quality and reliability.</p>
+            <div className={`faq-item ${openFAQ === 7 ? 'active' : ''}`} onClick={() => setOpenFAQ(openFAQ === 7 ? null : 7)}>
+              <div className="faq-question">
+                <h3>Do you use genuine spare parts?</h3>
+                <span className="faq-icon">{openFAQ === 7 ? '−' : '+'}</span>
+              </div>
+              {openFAQ === 7 && (
+                <div className="faq-answer">
+                  <p>Yes, we use only genuine manufacturer-approved spare parts for all two wheeler repairs and replacements. We provide warranty on parts and service to ensure quality and reliability.</p>
+                </div>
+              )}
             </div>
           </div>
         </div>
