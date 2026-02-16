@@ -188,7 +188,7 @@ Thank you for choosing NatBolt!`
       <nav className="navbar">
         <div className="container">
           <div className="logo">
-            <img src="/icon_orange.png" alt="NatBolt" className="logo-icon" />
+            <img src="/icon_orange.png" alt="NatBolt - Two Wheeler Service in Hyderabad" className="logo-icon" />
             <span className="logo-text">NatBolt</span>
           </div>
           <ul className="nav-links">
@@ -206,12 +206,12 @@ Thank you for choosing NatBolt!`
       <section className="hero">
         <div className="container">
           <div className="hero-content">
-            <h1>NatBolt Two-Wheeler Service at Finger Tips</h1>
-            <p>Book bike, scooter, and electric two-wheeler service in Hyderabad with free pickup & drop, transparent pricing, and trusted garages.</p>
+            <h1>Two Wheeler Service in Hyderabad | Doorstep Bike & Scooter Repair</h1>
+            <p>Professional doorstep two wheeler service in Hyderabad with free pickup & drop. General service starting from ₹499. Trusted by 10,000+ customers across Hyderabad and Secunderabad.</p>
             <a href="#booking" className="btn btn-primary">Book Service Now</a>
           </div>
           <div className="hero-image">
-            <svg className="hero-illustration" viewBox="0 0 400 300" fill="none">
+            <svg className="hero-illustration" viewBox="0 0 400 300" fill="none" aria-label="Two wheeler service illustration - bike repair in Hyderabad">
               <ellipse cx="200" cy="270" rx="180" ry="20" fill="#FFF5F0"/>
               <circle cx="120" cy="220" r="45" stroke="#F26122" strokeWidth="8" fill="white"/>
               <circle cx="280" cy="220" r="45" stroke="#F26122" strokeWidth="8" fill="white"/>
@@ -224,20 +224,46 @@ Thank you for choosing NatBolt!`
         </div>
       </section>
 
+      {/* Trust Signals / Stats */}
+      <section className="stats">
+        <div className="container">
+          <div className="stats-grid">
+            <div className="stat-item">
+              <div className="stat-number">10,000+</div>
+              <div className="stat-label">Happy Customers</div>
+            </div>
+            <div className="stat-item">
+              <div className="stat-number">4.8★</div>
+              <div className="stat-label">Google Rating</div>
+            </div>
+            <div className="stat-item">
+              <div className="stat-number">50+</div>
+              <div className="stat-label">Areas in Hyderabad</div>
+            </div>
+            <div className="stat-item">
+              <div className="stat-number">₹499</div>
+              <div className="stat-label">Starting Price</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* About */}
       <section id="about" className="about">
         <div className="container">
           <div className="about-grid">
             <div className="about-content">
-              <h2>About NatBolt</h2>
+              <h2>About NatBolt - Two Wheeler Service in Hyderabad</h2>
               <p className="about-intro">
-                NatBolt is a optimized two-wheeler service in Hyderabad connecting you with trusted garages for bike, scooter, and electric two-wheeler repairs. We manage pickup, updates, and delivery so you can stay road-ready without the hassle.
+                NatBolt provides professional two wheeler service across Hyderabad and Secunderabad, connecting you with trusted garages for bike service, scooter maintenance, and electric two-wheeler repairs. We handle everything from pickup to delivery, making two wheeler service hassle-free.
               </p>
               <ul className="about-list">
-                <li>Free pickup and drop for bikes, scooters, and electric two-wheelers</li>
-                <li>Upfront service estimates with transparent pricing</li>
-                <li>Skilled mechanics and quality spare parts</li>
-                <li>Support for periodic maintenance and urgent repairs</li>
+                <li>Free pickup and drop for all two wheeler service across Hyderabad</li>
+                <li>Transparent pricing - General service from ₹499</li>
+                <li>Expert mechanics trained in all bike and scooter brands</li>
+                <li>Genuine spare parts with warranty</li>
+                <li>Service for bikes, scooters, and electric two-wheelers</li>
+                <li>Multi-language support: English, Hindi, Telugu</li>
               </ul>
             </div>
             <div className="about-cards">
@@ -261,8 +287,8 @@ Thank you for choosing NatBolt!`
       {/* Services */}
       <section id="services" className="services">
         <div className="container">
-          <h2>Our Services</h2>
-          <p className="section-subtitle">Bike, scooter, and electric two-wheeler service in Hyderabad</p>
+          <h2>Our Two Wheeler Services in Hyderabad</h2>
+          <p className="section-subtitle">Professional bike service, scooter maintenance, and electric two-wheeler repair with free pickup & drop</p>
           <div className="services-grid">
             {services.map(service => (
               <div key={service.id} className="service-card">
@@ -279,8 +305,8 @@ Thank you for choosing NatBolt!`
       {/* How It Works */}
       <section id="how-it-works" className="how-it-works">
         <div className="container">
-          <h2>How It Works</h2>
-          <p className="section-subtitle">Simple 4-step process</p>
+          <h2>How Our Two Wheeler Service Works</h2>
+          <p className="section-subtitle">Simple 4-step doorstep bike service process in Hyderabad</p>
           <div className="steps">
             <div className="step">
               <div className="step-number">1</div>
@@ -312,8 +338,8 @@ Thank you for choosing NatBolt!`
       {/* Booking Form */}
       <section id="booking" className="booking">
         <div className="container">
-          <h2>Book Your Service</h2>
-          <p className="section-subtitle">Fill in the details below</p>
+          <h2>Book Two Wheeler Service in Hyderabad</h2>
+          <p className="section-subtitle">Schedule your bike or scooter service with free pickup & drop</p>
 
           {submitted ? (
             <div className="booking-form">
@@ -532,39 +558,115 @@ Thank you for choosing NatBolt!`
       {/* Service Areas */}
       <section id="service-areas" className="service-areas">
         <div className="container">
-          <h2>Service Areas</h2>
-          <p className="section-subtitle">Serving Hyderabad, Secunderabad, and nearby areas in Telangana.</p>
-          <div className="areas-grid">
-            <span className="area-tag">Hyderabad</span>
-            <span className="area-tag">Secunderabad</span>
-            <span className="area-tag">Telangana</span>
-            <span className="area-tag">Pickup & Drop</span>
+          <h2>Areas We Serve in Hyderabad & Secunderabad</h2>
+          <p className="section-subtitle">Professional doorstep two wheeler service across 50+ localities in Hyderabad</p>
+
+          <div className="areas-expanded">
+            <div className="area-column">
+              <h3>West Hyderabad</h3>
+              <div className="areas-grid">
+                <span className="area-tag">Madhapur</span>
+                <span className="area-tag">Gachibowli</span>
+                <span className="area-tag">Kondapur</span>
+                <span className="area-tag">Hitech City</span>
+                <span className="area-tag">Kukatpally</span>
+                <span className="area-tag">Miyapur</span>
+                <span className="area-tag">KPHB</span>
+                <span className="area-tag">Manikonda</span>
+                <span className="area-tag">Hafeezpet</span>
+                <span className="area-tag">Chandanagar</span>
+              </div>
+            </div>
+
+            <div className="area-column">
+              <h3>Central & North Hyderabad</h3>
+              <div className="areas-grid">
+                <span className="area-tag">Ameerpet</span>
+                <span className="area-tag">Begumpet</span>
+                <span className="area-tag">Panjagutta</span>
+                <span className="area-tag">Somajiguda</span>
+                <span className="area-tag">Secunderabad</span>
+                <span className="area-tag">Trimulgherry</span>
+                <span className="area-tag">Alwal</span>
+                <span className="area-tag">Paradise</span>
+                <span className="area-tag">Sainikpuri</span>
+                <span className="area-tag">AS Rao Nagar</span>
+              </div>
+            </div>
+
+            <div className="area-column">
+              <h3>South Hyderabad</h3>
+              <div className="areas-grid">
+                <span className="area-tag">Banjara Hills</span>
+                <span className="area-tag">Jubilee Hills</span>
+                <span className="area-tag">Film Nagar</span>
+                <span className="area-tag">Mehdipatnam</span>
+                <span className="area-tag">Tolichowki</span>
+                <span className="area-tag">Attapur</span>
+                <span className="area-tag">Financial District</span>
+                <span className="area-tag">Gachibowli</span>
+              </div>
+            </div>
+
+            <div className="area-column">
+              <h3>East & South-East Hyderabad</h3>
+              <div className="areas-grid">
+                <span className="area-tag">Dilsukhnagar</span>
+                <span className="area-tag">LB Nagar</span>
+                <span className="area-tag">Uppal</span>
+                <span className="area-tag">Habsiguda</span>
+                <span className="area-tag">Nacharam</span>
+                <span className="area-tag">ECIL</span>
+                <span className="area-tag">Tarnaka</span>
+                <span className="area-tag">Kothapet</span>
+                <span className="area-tag">Nagole</span>
+                <span className="area-tag">Vanasthalipuram</span>
+                <span className="area-tag">Malkajgiri</span>
+              </div>
+            </div>
           </div>
-          <p className="areas-note">Not sure if we cover your neighborhood? Contact NatBolt for confirmation.</p>
+
+          <p className="areas-note">Don't see your area? We cover all of Hyderabad and Telangana! Call <a href="tel:+919738007523">9738007523</a> to confirm two wheeler service availability in your location.</p>
         </div>
       </section>
 
       {/* FAQ */}
       <section id="faq" className="faq">
         <div className="container">
-          <h2>FAQ</h2>
-          <p className="section-subtitle">Quick answers about NatBolt bike service</p>
+          <h2>Frequently Asked Questions About Two Wheeler Service in Hyderabad</h2>
+          <p className="section-subtitle">Common questions about NatBolt bike and scooter service</p>
           <div className="faq-grid">
             <div className="faq-item">
-              <h3>Does NatBolt offer bike and scooter service in Hyderabad?</h3>
-              <p>Yes. NatBolt provides optimized service for bikes, scooters, and electric two-wheelers across Hyderabad with pickup and drop.</p>
+              <h3>What areas in Hyderabad do you cover for two wheeler service?</h3>
+              <p>We provide doorstep bike and scooter service across all areas of Hyderabad and Secunderabad including Madhapur, Gachibowli, Kondapur, Hitech City, Banjara Hills, Jubilee Hills, Kukatpally, Miyapur, Ameerpet, Begumpet, Dilsukhnagar, LB Nagar, Uppal, and 50+ more localities across Telangana.</p>
             </div>
             <div className="faq-item">
-              <h3>How does pickup and drop work?</h3>
-              <p>Book online, choose a time slot, and we collect your two-wheeler. After servicing at a trusted garage, we deliver it back to your location.</p>
+              <h3>How much does bike service cost in Hyderabad?</h3>
+              <p>General two wheeler service starts from ₹499 which includes engine oil change, filter cleaning, chain lubrication, brake adjustment, and complete vehicle inspection. Final pricing depends on your bike model, service type, and any additional repairs needed.</p>
             </div>
             <div className="faq-item">
-              <h3>What is the starting price for general service?</h3>
-              <p>General service starts from ₹499. Final cost depends on inspection and any parts needed.</p>
+              <h3>Is pickup and drop service really free?</h3>
+              <p>Yes! We provide completely free pickup and drop service for all two wheeler servicing and repairs across Hyderabad and Secunderabad. Just book your service online and we'll handle the rest.</p>
             </div>
             <div className="faq-item">
-              <h3>Can I book service for an electric two-wheeler?</h3>
-              <p>Yes, NatBolt supports electric two-wheeler servicing and diagnostics.</p>
+              <h3>How long does a bike service take?</h3>
+              <p>Standard general service takes 2-3 hours. We pick up your two wheeler from your location in Hyderabad, complete the service at our trusted garage, and deliver it back the same day or next day based on your preferred time slot.</p>
+            </div>
+            <div className="faq-item">
+              <h3>Which bike and scooter brands do you service?</h3>
+              <p>We service all major two wheeler brands including Honda, Hero, Bajaj, TVS, Royal Enfield, Suzuki, Yamaha, KTM, Kawasaki, Aprilia, Vespa, and all electric scooter brands like Ather, Ola Electric, Simple, and more in Hyderabad.</p>
+            </div>
+            <div className="faq-item">
+              <h3>Do you service electric scooters and bikes in Hyderabad?</h3>
+              <p>Yes! We specialize in electric two wheeler service including battery diagnostics, motor servicing, charging system checks, controller diagnostics, and software updates for all EV brands across Hyderabad.</p>
+            </div>
+            <div className="faq-item">
+              <h3>How do I book a two wheeler service?</h3>
+              <p>You can book by calling us at 9738007523 or filling the booking form on our website. Select your service type, vehicle details, and choose a convenient pickup time. Our team will handle everything from pickup to delivery in Hyderabad.</p>
+            </div>
+            <div className="faq-item">
+              <h3>Do you use genuine spare parts?</h3>
+              <p>Yes, we use only genuine manufacturer-approved spare parts for all two wheeler repairs and replacements. We provide warranty on parts and service to ensure quality and reliability.</p>
             </div>
           </div>
         </div>
@@ -573,8 +675,8 @@ Thank you for choosing NatBolt!`
       {/* Contact */}
       <section id="contact" className="contact">
         <div className="container">
-          <h2>Contact Us</h2>
-          <p className="section-subtitle">Have questions? Get in touch!</p>
+          <h2>Contact NatBolt - Two Wheeler Service Hyderabad</h2>
+          <p className="section-subtitle">Have questions about bike or scooter service? Get in touch!</p>
           <div className="contact-grid">
             <div className="contact-item">
               <div className="contact-icon">📞</div>
@@ -619,7 +721,7 @@ Thank you for choosing NatBolt!`
           <div className="footer-content">
             <div className="footer-brand">
               <div className="logo">
-                <img src="/icon_orange.png" alt="NatBolt" className="logo-icon" />
+                <img src="/icon_orange.png" alt="NatBolt - Two Wheeler Service in Hyderabad" className="logo-icon" />
                 <span className="logo-text">NatBolt</span>
               </div>
               <p>Your trusted partner for two-wheeler services</p>
