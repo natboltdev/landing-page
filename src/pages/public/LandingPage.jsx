@@ -203,7 +203,7 @@ Thank you for choosing NatBolt!`
         <div className="container">
           <div className="hero-content">
             <h1>Two Wheeler Service in Hyderabad | Doorstep Bike & Scooter Repair</h1>
-            <p>Professional doorstep two wheeler service in Hyderabad with free pickup & drop. General service starting from ₹499. Trusted by 10,000+ customers.</p>
+            <p>Professional doorstep two wheeler service in Hyderabad with free pickup & drop. General service starting from ₹499. Serving 50+ areas across Hyderabad and Secunderabad.</p>
             <a href="#booking" className="btn btn-primary">Book Service Now</a>
           </div>
         </div>
@@ -214,20 +214,20 @@ Thank you for choosing NatBolt!`
         <div className="container">
           <div className="stats-grid">
             <div className="stat-item">
-              <div className="stat-number">10,000+</div>
-              <div className="stat-label">Happy Customers</div>
+              <div className="stat-number">₹499</div>
+              <div className="stat-label">Starting Price</div>
             </div>
             <div className="stat-item">
-              <div className="stat-number">4.8★</div>
-              <div className="stat-label">Google Rating</div>
+              <div className="stat-number">Same Day</div>
+              <div className="stat-label">Service Available</div>
             </div>
             <div className="stat-item">
               <div className="stat-number">50+</div>
               <div className="stat-label">Areas in Hyderabad</div>
             </div>
             <div className="stat-item">
-              <div className="stat-number">₹499</div>
-              <div className="stat-label">Starting Price</div>
+              <div className="stat-number">Free</div>
+              <div className="stat-label">Pickup & Drop</div>
             </div>
           </div>
         </div>
