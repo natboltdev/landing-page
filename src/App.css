@@ -450,38 +450,48 @@
 
 /* Service Areas */
 .service-areas {
-  padding: 80px 0;
+  padding: 60px 0;
   background: var(--background);
 }
 
+.service-areas h2 {
+  font-size: 1.75rem;
+  margin-bottom: var(--space-xs);
+}
+
+.service-areas .section-subtitle {
+  font-size: 0.95rem;
+  margin-bottom: var(--space-lg);
+}
+
 .areas-expanded {
-  margin-top: var(--space-2xl);
+  margin-top: var(--space-lg);
 }
 
 .area-column {
-  margin-bottom: var(--space-2xl);
+  margin-bottom: var(--space-xl);
 }
 
 .area-column h3 {
   color: var(--primary);
-  font-size: 1.25rem;
-  margin-bottom: var(--space-md);
+  font-size: 1.1rem;
+  margin-bottom: var(--space-sm);
   font-weight: 600;
 }
 
 .areas-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-sm);
-  margin-top: var(--space-lg);
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
 }
 
 .area-tag {
   background: var(--white);
   border: 1px solid var(--border);
-  padding: 8px 14px;
+  padding: 6px 12px;
   border-radius: 999px;
-  font-size: 0.875rem;
+  font-size: 0.8rem;
   color: var(--text-body);
   transition: all 0.2s;
 }
@@ -496,8 +506,8 @@
 .areas-note {
   text-align: center;
   color: var(--text-muted);
-  margin-top: var(--space-2xl);
-  font-size: 1.05rem;
+  margin-top: var(--space-xl);
+  font-size: 0.95rem;
 }
 
 .areas-note a {

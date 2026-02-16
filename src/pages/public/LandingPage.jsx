@@ -194,6 +194,7 @@ Thank you for choosing NatBolt!`
           </div>
           <ul className="nav-links">
             <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#service-areas">Service Areas</a></li>
             <li><a href="#booking" className="btn btn-primary">Book Now</a></li>
           </ul>
         </div>
