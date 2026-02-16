@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect } from 'react'
-import { supabase } from '../supabase'
+import { supabase, isSupabaseConfigured } from '../supabase'
 
 const AuthContext = createContext({})
 
@@ -17,6 +17,11 @@ export const AuthProvider = ({ children }) => {
   const [adminUser, setAdminUser] = useState(null)
 
   useEffect(() => {
+    if (!isSupabaseConfigured()) {
+      setLoading(false)
+      return undefined
+    }
+
     // Check current session
     supabase.auth.getSession().then(({ data: { session } }) => {
       setUser(session?.user ?? null)

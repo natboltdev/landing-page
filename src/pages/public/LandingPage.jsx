@@ -31,6 +31,8 @@ function App() {
   const [bookingId, setBookingId] = useState('')
   const [loading, setLoading] = useState(false)
   const [showBill, setShowBill] = useState(false)
+  const [openFAQ, setOpenFAQ] = useState(null)
+  const [showAllFAQs, setShowAllFAQs] = useState(false)
 
   const handleChange = (e) => {
     const { name, value } = e.target
@@ -192,86 +194,44 @@ Thank you for choosing NatBolt!`
             <span className="logo-text">NatBolt</span>
           </div>
           <ul className="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#services">Services</a></li>
+            <li><a href="#hero">Home</a></li>
             <li><a href="#how-it-works">How It Works</a></li>
             <li><a href="#booking">Book Now</a></li>
-            <li><a href="#service-areas">Service Areas</a></li>
-            <li><a href="#contact">Contact</a></li>
           </ul>
         </div>
       </nav>
 
       {/* Hero */}
-      <section className="hero">
+      <section id="hero" className="hero">
         <div className="container">
           <div className="hero-content">
-            <h1>NatBolt Two-Wheeler Service at Finger Tips</h1>
-            <p>Book bike, scooter, and electric two-wheeler service in Hyderabad with free pickup & drop, transparent pricing, and trusted garages.</p>
+            <h1>Two Wheeler Service in Hyderabad | Bike & Scooter Repair</h1>
+            <p>Professional two wheeler service in Hyderabad with free pickup & drop. General service starting from ₹499. Serving 50+ areas across Hyderabad and Secunderabad.</p>
             <a href="#booking" className="btn btn-primary">Book Service Now</a>
           </div>
-          <div className="hero-image">
-            <svg className="hero-illustration" viewBox="0 0 400 300" fill="none">
-              <ellipse cx="200" cy="270" rx="180" ry="20" fill="#FFF5F0"/>
-              <circle cx="120" cy="220" r="45" stroke="#F26122" strokeWidth="8" fill="white"/>
-              <circle cx="280" cy="220" r="45" stroke="#F26122" strokeWidth="8" fill="white"/>
-              <path d="M120 220 L160 160 L240 160 L280 220" stroke="#0C0C0C" strokeWidth="6" fill="none"/>
-              <path d="M160 160 L180 100 L220 100 L200 160" stroke="#0C0C0C" strokeWidth="6" fill="none"/>
-              <circle cx="200" cy="90" r="15" fill="#F26122"/>
-              <rect x="175" y="155" width="50" height="25" rx="5" fill="#F26122"/>
-            </svg>
-          </div>
         </div>
       </section>
 
-      {/* About */}
-      <section id="about" className="about">
+      {/* Trust Signals / Stats */}
+      <section className="stats">
         <div className="container">
-          <div className="about-grid">
-            <div className="about-content">
-              <h2>About NatBolt</h2>
-              <p className="about-intro">
-                NatBolt is a optimized two-wheeler service in Hyderabad connecting you with trusted garages for bike, scooter, and electric two-wheeler repairs. We manage pickup, updates, and delivery so you can stay road-ready without the hassle.
-              </p>
-              <ul className="about-list">
-                <li>Free pickup and drop for bikes, scooters, and electric two-wheelers</li>
-                <li>Upfront service estimates with transparent pricing</li>
-                <li>Skilled mechanics and quality spare parts</li>
-                <li>Support for periodic maintenance and urgent repairs</li>
-              </ul>
+          <div className="stats-grid">
+            <div className="stat-item">
+              <div className="stat-number">₹499</div>
+              <div className="stat-label">Starting Price</div>
             </div>
-            <div className="about-cards">
-              <div className="about-card">
-                <h3>Optimized Convenience</h3>
-                <p>Schedule a pickup and we handle the rest from inspection to delivery.</p>
-              </div>
-              <div className="about-card">
-                <h3>Trusted Garages</h3>
-                <p>Partner workshops across Hyderabad focused on reliable, quality service.</p>
-              </div>
-              <div className="about-card">
-                <h3>Clear Updates</h3>
-                <p>Stay informed at every step with service estimates and status updates.</p>
-              </div>
+            <div className="stat-item">
+              <div className="stat-number">Same Day</div>
+              <div className="stat-label">Service Available</div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Services */}
-      <section id="services" className="services">
-        <div className="container">
-          <h2>Our Services</h2>
-          <p className="section-subtitle">Bike, scooter, and electric two-wheeler service in Hyderabad</p>
-          <div className="services-grid">
-            {services.map(service => (
-              <div key={service.id} className="service-card">
-                <div className="service-icon">{service.icon}</div>
-                <h3>{service.name}</h3>
-                <p>{service.desc}</p>
-                <span className="price">Starting ₹{service.price}</span>
-              </div>
-            ))}
+            <div className="stat-item">
+              <div className="stat-number">50+</div>
+              <div className="stat-label">Areas in Hyderabad</div>
+            </div>
+            <div className="stat-item">
+              <div className="stat-number">Free</div>
+              <div className="stat-label">Pickup & Drop</div>
+            </div>
           </div>
         </div>
       </section>
@@ -279,13 +239,12 @@ Thank you for choosing NatBolt!`
       {/* How It Works */}
       <section id="how-it-works" className="how-it-works">
         <div className="container">
-          <h2>How It Works</h2>
-          <p className="section-subtitle">Simple 4-step process</p>
+          <h2>How Our Two Wheeler Service Works</h2>
           <div className="steps">
             <div className="step">
               <div className="step-number">1</div>
               <h3>Book Online</h3>
-              <p>Fill the booking form</p>
+              <p>Choose your service</p>
             </div>
             <div className="step-arrow">→</div>
             <div className="step">
@@ -297,7 +256,7 @@ Thank you for choosing NatBolt!`
             <div className="step">
               <div className="step-number">3</div>
               <h3>Service Done</h3>
-              <p>By expert mechanics</p>
+              <p>At trusted garage</p>
             </div>
             <div className="step-arrow">→</div>
             <div className="step">
@@ -312,8 +271,8 @@ Thank you for choosing NatBolt!`
       {/* Booking Form */}
       <section id="booking" className="booking">
         <div className="container">
-          <h2>Book Your Service</h2>
-          <p className="section-subtitle">Fill in the details below</p>
+          <h2>Book Two Wheeler Service in Hyderabad</h2>
+          <p className="section-subtitle">Schedule your bike or scooter service with free pickup & drop</p>
 
           {submitted ? (
             <div className="booking-form">
@@ -529,72 +488,158 @@ Thank you for choosing NatBolt!`
         </div>
       </section>
 
-      {/* Service Areas */}
-      <section id="service-areas" className="service-areas">
-        <div className="container">
-          <h2>Service Areas</h2>
-          <p className="section-subtitle">Serving Hyderabad, Secunderabad, and nearby areas in Telangana.</p>
-          <div className="areas-grid">
-            <span className="area-tag">Hyderabad</span>
-            <span className="area-tag">Secunderabad</span>
-            <span className="area-tag">Telangana</span>
-            <span className="area-tag">Pickup & Drop</span>
-          </div>
-          <p className="areas-note">Not sure if we cover your neighborhood? Contact NatBolt for confirmation.</p>
-        </div>
-      </section>
-
-      {/* FAQ */}
+      {/* FAQ Section */}
       <section id="faq" className="faq">
         <div className="container">
-          <h2>FAQ</h2>
-          <p className="section-subtitle">Quick answers about NatBolt bike service</p>
-          <div className="faq-grid">
-            <div className="faq-item">
-              <h3>Does NatBolt offer bike and scooter service in Hyderabad?</h3>
-              <p>Yes. NatBolt provides optimized service for bikes, scooters, and electric two-wheelers across Hyderabad with pickup and drop.</p>
+          <h2>Frequently Asked Questions About Two Wheeler Service in Hyderabad</h2>
+          <p className="section-subtitle">Common questions about NatBolt bike and scooter service</p>
+
+          <div className="faq-list">
+            <div className={`faq-item ${openFAQ === 0 ? 'active' : ''}`} onClick={() => setOpenFAQ(openFAQ === 0 ? null : 0)}>
+              <div className="faq-question">
+                <h3>What areas in Hyderabad do you cover for two wheeler service?</h3>
+                <span className="faq-icon">{openFAQ === 0 ? '−' : '+'}</span>
+              </div>
+              {openFAQ === 0 && (
+                <div className="faq-answer">
+                  <p>We provide bike and scooter service across all areas of Hyderabad and Secunderabad including Madhapur, Gachibowli, Kondapur, Hitech City, Banjara Hills, Jubilee Hills, Kukatpally, Miyapur, Ameerpet, Begumpet, Dilsukhnagar, LB Nagar, Uppal, and 50+ more localities across Telangana with free pickup & drop.</p>
+                </div>
+              )}
             </div>
-            <div className="faq-item">
-              <h3>How does pickup and drop work?</h3>
-              <p>Book online, choose a time slot, and we collect your two-wheeler. After servicing at a trusted garage, we deliver it back to your location.</p>
+
+            <div className={`faq-item ${openFAQ === 1 ? 'active' : ''}`} onClick={() => setOpenFAQ(openFAQ === 1 ? null : 1)}>
+              <div className="faq-question">
+                <h3>How much does bike service cost in Hyderabad?</h3>
+                <span className="faq-icon">{openFAQ === 1 ? '−' : '+'}</span>
+              </div>
+              {openFAQ === 1 && (
+                <div className="faq-answer">
+                  <p>General two wheeler service starts from ₹499 which includes engine oil change, filter cleaning, chain lubrication, brake adjustment, and complete vehicle inspection. Final pricing depends on your bike model, service type, and any additional repairs needed.</p>
+                </div>
+              )}
             </div>
-            <div className="faq-item">
-              <h3>What is the starting price for general service?</h3>
-              <p>General service starts from ₹499. Final cost depends on inspection and any parts needed.</p>
-            </div>
-            <div className="faq-item">
-              <h3>Can I book service for an electric two-wheeler?</h3>
-              <p>Yes, NatBolt supports electric two-wheeler servicing and diagnostics.</p>
-            </div>
+
+            {showAllFAQs && (
+              <>
+                <div className={`faq-item ${openFAQ === 2 ? 'active' : ''}`} onClick={() => setOpenFAQ(openFAQ === 2 ? null : 2)}>
+                  <div className="faq-question">
+                    <h3>Is pickup and drop service really free?</h3>
+                    <span className="faq-icon">{openFAQ === 2 ? '−' : '+'}</span>
+                  </div>
+                  {openFAQ === 2 && (
+                    <div className="faq-answer">
+                      <p>Yes! We provide completely free pickup and drop service for all two wheeler servicing and repairs across Hyderabad and Secunderabad. Just book your service online and we'll handle the rest.</p>
+                    </div>
+                  )}
+                </div>
+
+                <div className={`faq-item ${openFAQ === 3 ? 'active' : ''}`} onClick={() => setOpenFAQ(openFAQ === 3 ? null : 3)}>
+                  <div className="faq-question">
+                    <h3>How long does a bike service take?</h3>
+                    <span className="faq-icon">{openFAQ === 3 ? '−' : '+'}</span>
+                  </div>
+                  {openFAQ === 3 && (
+                    <div className="faq-answer">
+                      <p>Standard general service takes 2-3 hours. We pick up your two wheeler from your location in Hyderabad, complete the service at our trusted garage, and deliver it back the same day or next day based on your preferred time slot.</p>
+                    </div>
+                  )}
+                </div>
+
+                <div className={`faq-item ${openFAQ === 4 ? 'active' : ''}`} onClick={() => setOpenFAQ(openFAQ === 4 ? null : 4)}>
+                  <div className="faq-question">
+                    <h3>Which bike and scooter brands do you service?</h3>
+                    <span className="faq-icon">{openFAQ === 4 ? '−' : '+'}</span>
+                  </div>
+                  {openFAQ === 4 && (
+                    <div className="faq-answer">
+                      <p>We service all major two wheeler brands including Honda, Hero, Bajaj, TVS, Royal Enfield, Suzuki, Yamaha, KTM, Kawasaki, Aprilia, Vespa, and all electric scooter brands like Ather, Ola Electric, Simple, and more in Hyderabad.</p>
+                    </div>
+                  )}
+                </div>
+
+                <div className={`faq-item ${openFAQ === 5 ? 'active' : ''}`} onClick={() => setOpenFAQ(openFAQ === 5 ? null : 5)}>
+                  <div className="faq-question">
+                    <h3>Do you service electric scooters and bikes in Hyderabad?</h3>
+                    <span className="faq-icon">{openFAQ === 5 ? '−' : '+'}</span>
+                  </div>
+                  {openFAQ === 5 && (
+                    <div className="faq-answer">
+                      <p>Yes! We specialize in electric two wheeler service including battery diagnostics, motor servicing, charging system checks, controller diagnostics, and software updates for all EV brands across Hyderabad.</p>
+                    </div>
+                  )}
+                </div>
+
+                <div className={`faq-item ${openFAQ === 6 ? 'active' : ''}`} onClick={() => setOpenFAQ(openFAQ === 6 ? null : 6)}>
+                  <div className="faq-question">
+                    <h3>How do I book a two wheeler service?</h3>
+                    <span className="faq-icon">{openFAQ === 6 ? '−' : '+'}</span>
+                  </div>
+                  {openFAQ === 6 && (
+                    <div className="faq-answer">
+                      <p>You can book by calling us at 9738007523 or filling the booking form on our website. Select your service type, vehicle details, and choose a convenient pickup time. Our team will handle everything from pickup to delivery in Hyderabad.</p>
+                    </div>
+                  )}
+                </div>
+
+                <div className={`faq-item ${openFAQ === 7 ? 'active' : ''}`} onClick={() => setOpenFAQ(openFAQ === 7 ? null : 7)}>
+                  <div className="faq-question">
+                    <h3>Do you use genuine spare parts?</h3>
+                    <span className="faq-icon">{openFAQ === 7 ? '−' : '+'}</span>
+                  </div>
+                  {openFAQ === 7 && (
+                    <div className="faq-answer">
+                      <p>Yes, we use only genuine manufacturer-approved spare parts for all two wheeler repairs and replacements. We provide warranty on parts and service to ensure quality and reliability.</p>
+                    </div>
+                  )}
+                </div>
+              </>
+            )}
+          </div>
+
+          <div style={{ textAlign: 'center', marginTop: 'var(--space-lg)' }}>
+            <button
+              className="btn btn-secondary"
+              onClick={() => setShowAllFAQs(!showAllFAQs)}
+            >
+              {showAllFAQs ? 'View Less' : 'View More Questions'}
+            </button>
           </div>
         </div>
       </section>
 
-      {/* Contact */}
-      <section id="contact" className="contact">
+      {/* About Section */}
+      <section className="about">
         <div className="container">
-          <h2>Contact Us</h2>
-          <p className="section-subtitle">Have questions? Get in touch!</p>
-          <div className="contact-grid">
-            <div className="contact-item">
-              <div className="contact-icon">📞</div>
-              <h3>Phone</h3>
-              <p>+91 9738007523</p>
+          <div className="about-grid">
+            <div>
+              <h2>About NatBolt - Your Trusted Two Wheeler Service Partner in Hyderabad</h2>
+              <p className="about-intro">
+                NatBolt is Hyderabad's most convenient two wheeler service provider. We specialize in bike service, scooter service, and electric two wheeler maintenance across all areas of Hyderabad and Secunderabad with free pickup & drop.
+              </p>
+              <p className="about-intro">
+                Our two wheeler service in Hyderabad combines professional expertise with the convenience of free pickup and drop. Whether you need routine maintenance, emergency repairs, or specialized electric vehicle servicing, our network of trusted garages ensures your bike or scooter receives the best care.
+              </p>
+              <p className="about-intro">
+                We understand the importance of keeping your two wheeler in top condition. That's why we offer transparent pricing starting from just ₹499, same-day service availability, and coverage across 50+ areas in Hyderabad including Madhapur, Gachibowli, Kukatpally, Banjara Hills, Dilsukhnagar, and more.
+              </p>
             </div>
-            <div className="contact-item">
-              <div className="contact-icon">📧</div>
-              <h3>Email</h3>
-              <p>hello@natbolt.com</p>
-            </div>
-            <div className="contact-item">
-              <div className="contact-icon">📍</div>
-              <h3>Location</h3>
-              <p>Hyderabad, Telangana, India</p>
-            </div>
-            <div className="contact-item">
-              <div className="contact-icon">⏰</div>
-              <h3>Hours</h3>
-              <p>Mon-Sat: 9AM - 7PM</p>
+            <div className="about-cards">
+              <div className="about-card">
+                <h3>✓ Free Pickup & Drop</h3>
+                <p>We collect your two wheeler from your location and deliver it back after service</p>
+              </div>
+              <div className="about-card">
+                <h3>✓ Trusted Garages</h3>
+                <p>All servicing done at verified, professional two wheeler service centers</p>
+              </div>
+              <div className="about-card">
+                <h3>✓ Transparent Pricing</h3>
+                <p>No hidden charges. You approve all costs before work begins</p>
+              </div>
+              <div className="about-card">
+                <h3>✓ All Brands Covered</h3>
+                <p>Honda, Hero, TVS, Royal Enfield, Yamaha, Suzuki, and all EV brands</p>
+              </div>
             </div>
           </div>
         </div>
@@ -622,18 +667,107 @@ Thank you for choosing NatBolt!`
                 <img src="/icon_orange.png" alt="NatBolt" className="logo-icon" />
                 <span className="logo-text">NatBolt</span>
               </div>
-              <p>Your trusted partner for two-wheeler services</p>
+              <div className="footer-social">
+                <p className="social-heading">Follow us on:</p>
+                <div className="social-links">
+                  <a href="https://www.facebook.com/profile.php?id=61585413675537" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                      <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                    </svg>
+                  </a>
+                  <a href="https://www.linkedin.com/company/natbolt/?viewAsMember=true" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                    </svg>
+                  </a>
+                  <a href="https://www.youtube.com/@natbolt_app" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                    </svg>
+                  </a>
+                  <a href="https://www.instagram.com/natbolt_app/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                      <path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/>
+                    </svg>
+                  </a>
+                </div>
+              </div>
             </div>
             <div className="footer-links">
-              <a href="#about">About</a>
-              <a href="#services">Services</a>
-              <a href="#booking">Book Now</a>
-              <a href="#faq">FAQ</a>
-              <a href="#contact">Contact</a>
+              <p>📞 +91 9738007523</p>
+              <p>📧 hello@natbolt.com</p>
             </div>
           </div>
+
+          {/* Service Areas in Footer */}
+          <div className="footer-areas">
+            <h3>Areas We Serve in Hyderabad & Secunderabad</h3>
+            <div className="footer-areas-grid">
+              <div className="footer-area-column">
+                <h4>West Hyderabad</h4>
+                <ul>
+                  <li>Madhapur</li>
+                  <li>Gachibowli</li>
+                  <li>Kondapur</li>
+                  <li>Hitech City</li>
+                  <li>Kukatpally</li>
+                  <li>Miyapur</li>
+                  <li>KPHB</li>
+                  <li>Manikonda</li>
+                  <li>Hafeezpet</li>
+                  <li>Chandanagar</li>
+                </ul>
+              </div>
+              <div className="footer-area-column">
+                <h4>Central & North</h4>
+                <ul>
+                  <li>Ameerpet</li>
+                  <li>Begumpet</li>
+                  <li>Panjagutta</li>
+                  <li>Somajiguda</li>
+                  <li>Secunderabad</li>
+                  <li>Trimulgherry</li>
+                  <li>Alwal</li>
+                  <li>Paradise</li>
+                  <li>Sainikpuri</li>
+                  <li>AS Rao Nagar</li>
+                </ul>
+              </div>
+              <div className="footer-area-column">
+                <h4>South Hyderabad</h4>
+                <ul>
+                  <li>Banjara Hills</li>
+                  <li>Jubilee Hills</li>
+                  <li>Film Nagar</li>
+                  <li>Mehdipatnam</li>
+                  <li>Tolichowki</li>
+                  <li>Attapur</li>
+                  <li>Financial District</li>
+                  <li>Gowlidoddy</li>
+                  <li>Langar Houz</li>
+                  <li>Rajendranagar</li>
+                </ul>
+              </div>
+              <div className="footer-area-column">
+                <h4>East & South-East</h4>
+                <ul>
+                  <li>Dilsukhnagar</li>
+                  <li>LB Nagar</li>
+                  <li>Uppal</li>
+                  <li>Habsiguda</li>
+                  <li>Nacharam</li>
+                  <li>ECIL</li>
+                  <li>Tarnaka</li>
+                  <li>Kothapet</li>
+                  <li>Nagole</li>
+                  <li>Vanasthalipuram</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
           <div className="footer-bottom">
-            <p>© 2025 NatBolt. All rights reserved.</p>
+            <p>© 2025 NatBolt. Hyderabad, India.</p>
           </div>
         </div>
       </footer>
