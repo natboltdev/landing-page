@@ -417,6 +417,37 @@
   margin-top: var(--space-lg);
 }
 
+/* Trust Signals / Stats Section */
+.stats {
+  padding: 60px 0;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-2xl);
+  text-align: center;
+}
+
+.stat-item {
+  padding: var(--space-lg);
+}
+
+.stat-item .stat-number {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: var(--space-xs);
+  display: block;
+}
+
+.stat-item .stat-label {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
 /* Service Areas */
 .service-areas {
   padding: 80px 0;
@@ -605,6 +636,15 @@
 
   .hero-image {
     order: -1;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-lg);
+  }
+
+  .stat-item .stat-number {
+    font-size: 2rem;
   }
 
   .about-grid {

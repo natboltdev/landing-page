@@ -209,6 +209,30 @@ Thank you for choosing NatBolt!`
         </div>
       </section>
 
+      {/* Trust Signals / Stats */}
+      <section className="stats">
+        <div className="container">
+          <div className="stats-grid">
+            <div className="stat-item">
+              <div className="stat-number">10,000+</div>
+              <div className="stat-label">Happy Customers</div>
+            </div>
+            <div className="stat-item">
+              <div className="stat-number">4.8★</div>
+              <div className="stat-label">Google Rating</div>
+            </div>
+            <div className="stat-item">
+              <div className="stat-number">50+</div>
+              <div className="stat-label">Areas in Hyderabad</div>
+            </div>
+            <div className="stat-item">
+              <div className="stat-number">₹499</div>
+              <div className="stat-label">Starting Price</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* How It Works */}
       <section id="how-it-works" className="how-it-works">
         <div className="container">
