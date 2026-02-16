@@ -454,11 +454,25 @@
   background: var(--background);
 }
 
+.areas-expanded {
+  margin-top: var(--space-2xl);
+}
+
+.area-column {
+  margin-bottom: var(--space-2xl);
+}
+
+.area-column h3 {
+  color: var(--primary);
+  font-size: 1.25rem;
+  margin-bottom: var(--space-md);
+  font-weight: 600;
+}
+
 .areas-grid {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-sm);
-  justify-content: center;
   margin-top: var(--space-lg);
 }
 
@@ -469,12 +483,31 @@
   border-radius: 999px;
   font-size: 0.875rem;
   color: var(--text-body);
+  transition: all 0.2s;
+}
+
+.area-tag:hover {
+  background: var(--primary);
+  color: var(--white);
+  border-color: var(--primary);
+  cursor: pointer;
 }
 
 .areas-note {
   text-align: center;
   color: var(--text-muted);
-  margin-top: var(--space-lg);
+  margin-top: var(--space-2xl);
+  font-size: 1.05rem;
+}
+
+.areas-note a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.areas-note a:hover {
+  text-decoration: underline;
 }
 
 /* FAQ Section */

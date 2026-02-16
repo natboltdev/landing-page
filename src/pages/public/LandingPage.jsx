@@ -485,6 +485,79 @@ Thank you for choosing NatBolt!`
         </div>
       </section>
 
+      {/* Service Areas */}
+      <section id="service-areas" className="service-areas">
+        <div className="container">
+          <h2>Areas We Serve in Hyderabad & Secunderabad</h2>
+          <p className="section-subtitle">Professional doorstep two wheeler service across 50+ localities in Hyderabad</p>
+
+          <div className="areas-expanded">
+            <div className="area-column">
+              <h3>West Hyderabad</h3>
+              <div className="areas-grid">
+                <span className="area-tag">Madhapur</span>
+                <span className="area-tag">Gachibowli</span>
+                <span className="area-tag">Kondapur</span>
+                <span className="area-tag">Hitech City</span>
+                <span className="area-tag">Kukatpally</span>
+                <span className="area-tag">Miyapur</span>
+                <span className="area-tag">KPHB</span>
+                <span className="area-tag">Manikonda</span>
+                <span className="area-tag">Hafeezpet</span>
+                <span className="area-tag">Chandanagar</span>
+              </div>
+            </div>
+
+            <div className="area-column">
+              <h3>Central & North Hyderabad</h3>
+              <div className="areas-grid">
+                <span className="area-tag">Ameerpet</span>
+                <span className="area-tag">Begumpet</span>
+                <span className="area-tag">Panjagutta</span>
+                <span className="area-tag">Somajiguda</span>
+                <span className="area-tag">Secunderabad</span>
+                <span className="area-tag">Trimulgherry</span>
+                <span className="area-tag">Alwal</span>
+                <span className="area-tag">Paradise</span>
+                <span className="area-tag">Sainikpuri</span>
+                <span className="area-tag">AS Rao Nagar</span>
+              </div>
+            </div>
+
+            <div className="area-column">
+              <h3>South Hyderabad</h3>
+              <div className="areas-grid">
+                <span className="area-tag">Banjara Hills</span>
+                <span className="area-tag">Jubilee Hills</span>
+                <span className="area-tag">Film Nagar</span>
+                <span className="area-tag">Mehdipatnam</span>
+                <span className="area-tag">Tolichowki</span>
+                <span className="area-tag">Attapur</span>
+                <span className="area-tag">Financial District</span>
+              </div>
+            </div>
+
+            <div className="area-column">
+              <h3>East & South-East Hyderabad</h3>
+              <div className="areas-grid">
+                <span className="area-tag">Dilsukhnagar</span>
+                <span className="area-tag">LB Nagar</span>
+                <span className="area-tag">Uppal</span>
+                <span className="area-tag">Habsiguda</span>
+                <span className="area-tag">Nacharam</span>
+                <span className="area-tag">ECIL</span>
+                <span className="area-tag">Tarnaka</span>
+                <span className="area-tag">Kothapet</span>
+                <span className="area-tag">Nagole</span>
+                <span className="area-tag">Vanasthalipuram</span>
+                <span className="area-tag">Malkajgiri</span>
+              </div>
+            </div>
+          </div>
+
+          <p className="areas-note">Don't see your area? We cover all of Hyderabad and Telangana! Call <a href="tel:+919738007523">9738007523</a> to confirm service availability.</p>
+        </div>
+      </section>
 
       {/* WhatsApp Floating Button */}
       <a
