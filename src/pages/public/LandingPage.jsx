@@ -235,44 +235,6 @@ Thank you for choosing NatBolt!`
         </div>
       </section>
 
-      {/* About Section */}
-      <section className="about">
-        <div className="container">
-          <div className="about-grid">
-            <div>
-              <h2>About NatBolt - Your Trusted Two Wheeler Service Partner in Hyderabad</h2>
-              <p className="about-intro">
-                NatBolt is Hyderabad's most convenient doorstep two wheeler service provider. We specialize in bike service, scooter service, and electric two wheeler maintenance across all areas of Hyderabad and Secunderabad.
-              </p>
-              <p className="about-intro">
-                Our two wheeler service in Hyderabad combines professional expertise with the convenience of free pickup and drop. Whether you need routine maintenance, emergency repairs, or specialized electric vehicle servicing, our network of trusted garages ensures your bike or scooter receives the best care.
-              </p>
-              <p className="about-intro">
-                We understand the importance of keeping your two wheeler in top condition. That's why we offer transparent pricing starting from just ₹499, same-day service availability, and coverage across 50+ areas in Hyderabad including Madhapur, Gachibowli, Kukatpally, Banjara Hills, Dilsukhnagar, and more.
-              </p>
-            </div>
-            <div className="about-cards">
-              <div className="about-card">
-                <h3>✓ Free Pickup & Drop</h3>
-                <p>We collect your two wheeler from your doorstep and deliver it back after service</p>
-              </div>
-              <div className="about-card">
-                <h3>✓ Trusted Garages</h3>
-                <p>All servicing done at verified, professional two wheeler service centers</p>
-              </div>
-              <div className="about-card">
-                <h3>✓ Transparent Pricing</h3>
-                <p>No hidden charges. You approve all costs before work begins</p>
-              </div>
-              <div className="about-card">
-                <h3>✓ All Brands Covered</h3>
-                <p>Honda, Hero, TVS, Royal Enfield, Yamaha, Suzuki, and all EV brands</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* How It Works */}
       <section id="how-it-works" className="how-it-works">
         <div className="container">
@@ -700,6 +662,44 @@ Thank you for choosing NatBolt!`
                   <p>Yes, we use only genuine manufacturer-approved spare parts for all two wheeler repairs and replacements. We provide warranty on parts and service to ensure quality and reliability.</p>
                 </div>
               )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section className="about">
+        <div className="container">
+          <div className="about-grid">
+            <div>
+              <h2>About NatBolt - Your Trusted Two Wheeler Service Partner in Hyderabad</h2>
+              <p className="about-intro">
+                NatBolt is Hyderabad's most convenient doorstep two wheeler service provider. We specialize in bike service, scooter service, and electric two wheeler maintenance across all areas of Hyderabad and Secunderabad.
+              </p>
+              <p className="about-intro">
+                Our two wheeler service in Hyderabad combines professional expertise with the convenience of free pickup and drop. Whether you need routine maintenance, emergency repairs, or specialized electric vehicle servicing, our network of trusted garages ensures your bike or scooter receives the best care.
+              </p>
+              <p className="about-intro">
+                We understand the importance of keeping your two wheeler in top condition. That's why we offer transparent pricing starting from just ₹499, same-day service availability, and coverage across 50+ areas in Hyderabad including Madhapur, Gachibowli, Kukatpally, Banjara Hills, Dilsukhnagar, and more.
+              </p>
+            </div>
+            <div className="about-cards">
+              <div className="about-card">
+                <h3>✓ Free Pickup & Drop</h3>
+                <p>We collect your two wheeler from your doorstep and deliver it back after service</p>
+              </div>
+              <div className="about-card">
+                <h3>✓ Trusted Garages</h3>
+                <p>All servicing done at verified, professional two wheeler service centers</p>
+              </div>
+              <div className="about-card">
+                <h3>✓ Transparent Pricing</h3>
+                <p>No hidden charges. You approve all costs before work begins</p>
+              </div>
+              <div className="about-card">
+                <h3>✓ All Brands Covered</h3>
+                <p>Honda, Hero, TVS, Royal Enfield, Yamaha, Suzuki, and all EV brands</p>
+              </div>
             </div>
           </div>
         </div>
