@@ -252,6 +252,81 @@
   font-size: 0.875rem;
 }
 
+/* Service Tile Grid (5 per row) */
+.service-tile-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.service-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.625rem;
+  border: 1.5px solid var(--border);
+  border-radius: 0.375rem;
+  background: white;
+  transition: all 0.2s;
+}
+
+.service-tile:hover {
+  border-color: var(--primary);
+  background: rgba(255, 94, 0, 0.02);
+}
+
+.service-tile-name {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.2;
+  min-height: 2rem;
+  display: flex;
+  align-items: center;
+}
+
+.service-tile-price {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+  padding: 0.375rem 0.5rem;
+  width: fit-content;
+  max-width: 50%;
+}
+
+.service-tile-price .currency {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.service-tile-price input {
+  border: none;
+  background: transparent;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  padding: 0;
+  min-width: 0;
+  width: 3.5rem;
+}
+
+.service-tile-price input:focus {
+  outline: none;
+  background: rgba(255, 94, 0, 0.05);
+}
+
+.service-tile-price input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.4;
+}
+
+/* Legacy styles for backward compatibility */
 .services-pricing {
   display: flex;
   flex-direction: column;
@@ -468,13 +543,59 @@
   border: 1px solid var(--border);
   border-radius: 0.5rem;
   font-size: 0.875rem;
-  margin-bottom: 0.5rem;
+  margin-bottom: 1rem;
 }
 
 .search-input:focus {
   outline: none;
   border-color: var(--primary);
   box-shadow: 0 0 0 3px rgba(255, 94, 0, 0.1);
+}
+
+/* Tile Grid Layout (5 per row) */
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.tile {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--border);
+  border-radius: 0.5rem;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: none;
+}
+
+.tile:hover {
+  border-color: var(--primary);
+  background: rgba(255, 94, 0, 0.05);
+}
+
+.tile-selected {
+  border-color: var(--primary);
+  background: rgba(255, 94, 0, 0.1);
+}
+
+.tile input[type="checkbox"] {
+  width: 1.125rem;
+  height: 1.125rem;
+  cursor: pointer;
+  accent-color: var(--primary);
+  flex-shrink: 0;
+}
+
+.tile-name {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  flex: 1;
 }
 
 /* Make add-tag a vertical flex layout */
@@ -488,6 +609,14 @@
 @media (max-width: 1024px) {
   .form-grid-3col {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tile-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .service-tile-grid {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
@@ -544,5 +673,13 @@
 
   .form-subsection h3 {
     font-size: 0.9375rem;
+  }
+
+  .tile-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .service-tile-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }

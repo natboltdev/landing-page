@@ -135,18 +135,20 @@ export default function GarageOnboarding() {
       }
 
       // Fetch brands from brands table (with error handling for missing table)
+      // Filter for 2W (two-wheeler) brands only
       const { data: brandsData, error: brandsError } = await supabase
         .from('brands')
         .select('id, name')
         .eq('is_active', true)
+        .eq('vehicle_type', '2w')
         .order('display_order')
 
       if (brandsError) {
         console.warn('Brands table error (may not exist yet):', brandsError.message)
-        console.warn('Please run add_brands_specializations.sql to create the brands table')
+        console.warn('Please run seed_all_data.sql to populate all tables')
         setAvailableBrands([])
       } else {
-        console.log('Brands fetched:', brandsData)
+        console.log('Brands fetched (2W only):', brandsData)
         setAvailableBrands(brandsData || [])
       }
 
@@ -159,7 +161,7 @@ export default function GarageOnboarding() {
 
       if (specsError) {
         console.warn('Specializations table error (may not exist yet):', specsError.message)
-        console.warn('Please run add_brands_specializations.sql to create the specializations table')
+        console.warn('Please run seed_all_data.sql to populate all tables')
         setAvailableSpecializations([])
       } else {
         console.log('Specializations fetched:', specsData)
@@ -685,19 +687,22 @@ export default function GarageOnboarding() {
 
                 return (
                   <div key={category.id} className="subsection">
-                    <h3>{category.name}</h3>
-                    <div className="services-pricing">
+                    <h3>{category.icon} {category.name}</h3>
+                    <div className="service-tile-grid">
                       {categoryServices.map(service => (
-                        <div key={service.serviceId} className="price-row">
-                          <span className="service-name">{service.serviceName}</span>
-                          <input
-                            type="number"
-                            value={service.price}
-                            onChange={(e) => handleServicePriceChange(service.serviceId, e.target.value)}
-                            placeholder="Price"
-                            min="0"
-                            step="10"
-                          />
+                        <div key={service.serviceId} className="service-tile">
+                          <span className="service-tile-name">{service.serviceName}</span>
+                          <div className="service-tile-price">
+                            <span className="currency">₹</span>
+                            <input
+                              type="number"
+                              value={service.price}
+                              onChange={(e) => handleServicePriceChange(service.serviceId, e.target.value)}
+                              placeholder="0"
+                              min="0"
+                              step="10"
+                            />
+                          </div>
                         </div>
                       ))}
                     </div>
@@ -713,105 +718,81 @@ export default function GarageOnboarding() {
             {/* Supported Brands */}
             <div className="subsection">
               <h3>Supported Brands</h3>
-              <div className="tags-input">
-                <div className="tags-list">
-                  {supportedBrands.map((brandId, index) => {
-                    const brand = availableBrands.find(b => b.id === brandId)
-                    return (
-                      <span key={index} className="tag">
-                        {brand?.name || 'Unknown Brand'}
-                        <button type="button" onClick={() => removeBrand(brandId)}>×</button>
-                      </span>
-                    )
-                  })}
-                </div>
-                <div className="add-tag">
-                  {availableBrands.length > 0 ? (
-                    <>
-                      <input
-                        type="text"
-                        value={brandSearchTerm}
-                        onChange={(e) => setBrandSearchTerm(e.target.value)}
-                        placeholder="Search brands..."
-                        className="search-input"
-                      />
-                      <select
-                        value={newBrand}
-                        onChange={(e) => setNewBrand(e.target.value)}
-                        className="brand-select"
-                        size="5"
-                      >
-                        <option value="">-- Select a brand --</option>
-                        {availableBrands
-                          .filter(b =>
-                            !supportedBrands.includes(b.id) &&
-                            b.name.toLowerCase().includes(brandSearchTerm.toLowerCase())
-                          )
-                          .map(brand => (
-                            <option key={brand.id} value={brand.id}>{brand.name}</option>
-                          ))}
-                      </select>
-                      <button type="button" onClick={addBrand} disabled={!newBrand}>Add Brand</button>
-                    </>
-                  ) : (
-                    <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem' }}>
-                      Loading brands from database...
-                    </p>
-                  )}
-                </div>
-              </div>
+              {availableBrands.length > 0 ? (
+                <>
+                  <input
+                    type="text"
+                    value={brandSearchTerm}
+                    onChange={(e) => setBrandSearchTerm(e.target.value)}
+                    placeholder="Search brands..."
+                    className="search-input"
+                  />
+                  <div className="tile-grid">
+                    {availableBrands
+                      .filter(brand => brand.name.toLowerCase().includes(brandSearchTerm.toLowerCase()))
+                      .map(brand => (
+                        <label key={brand.id} className={`tile ${supportedBrands.includes(brand.id) ? 'tile-selected' : ''}`}>
+                          <input
+                            type="checkbox"
+                            checked={supportedBrands.includes(brand.id)}
+                            onChange={(e) => {
+                              if (e.target.checked) {
+                                setSupportedBrands(prev => [...prev, brand.id])
+                              } else {
+                                setSupportedBrands(prev => prev.filter(id => id !== brand.id))
+                              }
+                            }}
+                          />
+                          <span className="tile-name">{brand.name}</span>
+                        </label>
+                      ))}
+                  </div>
+                </>
+              ) : (
+                <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem' }}>
+                  Loading brands from database...
+                </p>
+              )}
             </div>
 
             {/* Specializations */}
             <div className="subsection">
               <h3>Specializations</h3>
-              <div className="tags-input">
-                <div className="tags-list">
-                  {specializations.map((specId, index) => {
-                    const spec = availableSpecializations.find(s => s.id === specId)
-                    return (
-                      <span key={index} className="tag">
-                        {spec?.name || 'Unknown Specialization'}
-                        <button type="button" onClick={() => removeSpecialization(specId)}>×</button>
-                      </span>
-                    )
-                  })}
-                </div>
-                <div className="add-tag">
-                  {availableSpecializations.length > 0 ? (
-                    <>
-                      <input
-                        type="text"
-                        value={specSearchTerm}
-                        onChange={(e) => setSpecSearchTerm(e.target.value)}
-                        placeholder="Search specializations..."
-                        className="search-input"
-                      />
-                      <select
-                        value={newSpecialization}
-                        onChange={(e) => setNewSpecialization(e.target.value)}
-                        className="spec-select"
-                        size="5"
-                      >
-                        <option value="">-- Select a specialization --</option>
-                        {availableSpecializations
-                          .filter(s =>
-                            !specializations.includes(s.id) &&
-                            s.name.toLowerCase().includes(specSearchTerm.toLowerCase())
-                          )
-                          .map(spec => (
-                            <option key={spec.id} value={spec.id}>{spec.name}</option>
-                          ))}
-                      </select>
-                      <button type="button" onClick={addSpecialization} disabled={!newSpecialization}>Add Specialization</button>
-                    </>
-                  ) : (
-                    <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem' }}>
-                      Loading specializations from database...
-                    </p>
-                  )}
-                </div>
-              </div>
+              {availableSpecializations.length > 0 ? (
+                <>
+                  <input
+                    type="text"
+                    value={specSearchTerm}
+                    onChange={(e) => setSpecSearchTerm(e.target.value)}
+                    placeholder="Search specializations..."
+                    className="search-input"
+                  />
+                  <div className="tile-grid">
+                    {availableSpecializations
+                      .filter(spec => spec.name.toLowerCase().includes(specSearchTerm.toLowerCase()))
+                      .map(spec => (
+                        <label key={spec.id} className={`tile ${specializations.includes(spec.id) ? 'tile-selected' : ''}`}>
+                          <input
+                            type="checkbox"
+                            checked={specializations.includes(spec.id)}
+                            onChange={(e) => {
+                              if (e.target.checked) {
+                                setSpecializations(prev => [...prev, spec.id])
+                              } else {
+                                setSpecializations(prev => prev.filter(id => id !== spec.id))
+                              }
+                            }}
+                          />
+                          <span className="tile-name">{spec.name}</span>
+                        </label>
+                      ))}
+                  </div>
+                </>
+              ) : (
+                <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem' }}>
+                  Loading specializations from database...
+                </p>
+              )}
             </div>
           </div>
         )}
@@ -819,11 +800,14 @@ export default function GarageOnboarding() {
         {/* Page 5: KYC & Bank Details Combined */}
         {activeTab === 'kyc_bank' && (
           <div className="form-section">
-            <h2>KYC & Bank Details</h2>
+            <h2>KYC & Bank Details (Optional)</h2>
+            <p style={{ color: 'var(--text-muted)', marginBottom: '1.5rem' }}>
+              You can skip this section and add these details later from the garage management page.
+            </p>
 
             {/* KYC Documents */}
             <div className="form-subsection">
-              <h3>KYC Documents</h3>
+              <h3>KYC Documents (Optional)</h3>
               <div className="form-group full-width">
                 <label>Business License No.</label>
                 <input
@@ -831,7 +815,7 @@ export default function GarageOnboarding() {
                   name="business_license_no"
                   value={formData.business_license_no}
                   onChange={handleInputChange}
-                  placeholder="Enter business license number"
+                  placeholder="Enter business license number (optional)"
                 />
               </div>
               <div className="form-group full-width">
@@ -928,7 +912,7 @@ export default function GarageOnboarding() {
 
             {/* Bank Details */}
             <div className="form-subsection">
-              <h3>Bank Details</h3>
+              <h3>Bank Details (Optional)</h3>
               <div className="form-grid-2col">
                 <div className="form-group">
                   <label>Account Holder Name</label>
@@ -937,7 +921,7 @@ export default function GarageOnboarding() {
                     name="bank_account_holder_name"
                     value={formData.bank_account_holder_name}
                     onChange={handleInputChange}
-                    placeholder="Enter account holder name"
+                    placeholder="Enter account holder name (optional)"
                   />
                 </div>
                 <div className="form-group">
@@ -947,7 +931,7 @@ export default function GarageOnboarding() {
                     name="bank_account_number"
                     value={formData.bank_account_number}
                     onChange={handleInputChange}
-                    placeholder="Enter account number"
+                    placeholder="Enter account number (optional)"
                   />
                 </div>
                 <div className="form-group">
@@ -958,7 +942,7 @@ export default function GarageOnboarding() {
                     value={formData.bank_ifsc_code}
                     onChange={handleInputChange}
                     pattern="[A-Z]{4}0[A-Z0-9]{6}"
-                    placeholder="e.g., HDFC0001234"
+                    placeholder="e.g., HDFC0001234 (optional)"
                   />
                 </div>
                 <div className="form-group">
@@ -968,7 +952,7 @@ export default function GarageOnboarding() {
                     name="bank_branch_name"
                     value={formData.bank_branch_name}
                     onChange={handleInputChange}
-                    placeholder="Enter branch name"
+                    placeholder="Enter branch name (optional)"
                   />
                 </div>
               </div>
